@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dynamic Weather Dashboard</title>
+  <link rel="stylesheet" href="WeatherStyle.css" />
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="topbar">
+      <h1 class="brand">Weather Now</h1>
+      <div class="controls">
+        <label class="unit-toggle" aria-label="Toggle temperature unit">
+          <input id="unitSwitch" type="checkbox" />
+          <span class="switch-label">°C / °F</span>
+        </label>
+        <button id="refreshBtn" title="Refresh weather">⟳</button>
+      </div>
+    </header>
+
+    <section class="search">
+      <input id="manualLocation" placeholder="Enter city or 'lat,lon' (e.g. Mumbai or 19.07,72.87)" aria-label="Manual location input" />
+      <button id="searchBtn">Search</button>
+    </section>
+
+    <section id="status" class="status" aria-live="polite"></section>
+
+    <section class="weather-grid">
+      <article class="current-weather card" id="currentCard" hidden>
+        <div class="location-row">
+          <h2 id="locationName">—</h2>
+          <small id="localTime">—</small>
+        </div>
+        <div class="current-main">
+          <img id="currentIcon" alt="" />
+          <div>
+            <div class="temp-row">
+              <span id="currentTemp" class="temp">—</span>
+              <span id="feelsLike" class="feels">Feels like —</span>
+            </div>
+            <div id="currentDesc" class="desc">—</div>
+            <ul class="meta">
+              <li>Humidity: <span id="humidity">—</span>%</li>
+              <li>Wind: <span id="wind">—</span> m/s</li>
+              <li>Pressure: <span id="pressure">—</span> hPa</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="forecast card" id="forecastCard" hidden>
+        <h3>7-day forecast</h3>
+        <div id="forecastList" class="forecast-list" aria-live="polite"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <small>Data from OpenWeatherMap · Uses browser Geolocation</small>
+    </footer>
+  </main>
+
+  <script src="DashbordScript.js" defer></script>
+</body>
+</html>
